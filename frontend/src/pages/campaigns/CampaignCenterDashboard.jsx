@@ -99,7 +99,7 @@ export default function CampaignCenterDashboard() {
               <h1 className="hl-title m-0">Campaign Command Center</h1>
               <span
                 className="hl-badge text-xs font-bold px-2.5 py-0.5"
-                style={{ background: "#FFF4CC", color: "#202C52", border: "1px solid #FCBD16" }}
+                style={{ background: "#D1FADF", color: "#16803C", border: "1px solid #ABEFC6" }}
               >
                 {ov.total_campaigns || 0} Campaigns
               </span>
