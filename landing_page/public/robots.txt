@@ -1,0 +1,15 @@
+# Madhura marketing site - https://wa.madhuratech.in
+# Public marketing pages are open to search engines and AI search crawlers.
+
+User-agent: *
+Allow: /
+
+# Workspace hand-off routes (the authenticated app lives on another origin).
+Disallow: /login
+Disallow: /signup
+Disallow: /whatsapp
+Disallow: /dashboard
+Disallow: /portal
+
+# Sitemap
+Sitemap: https://wa.madhuratech.in/sitemap.xml

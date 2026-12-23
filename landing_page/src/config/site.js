@@ -16,6 +16,16 @@ import { resolveOrigin } from "./origins";
 
 const browserLocation = typeof window !== "undefined" ? window.location : null;
 
+/**
+ * Canonical origin of THIS marketing site. Every canonical tag, og:url,
+ * sitemap entry and JSON-LD URL is built from it, so a preview deployment
+ * (or localhost) never competes with the production domain in search.
+ * Override with VITE_SITE_URL if the site moves.
+ */
+export const SITE_URL = (
+  import.meta.env.VITE_SITE_URL || "https://wa.madhuratech.in"
+).replace(/\/+$/, "");
+
 export const APP_URL = resolveOrigin(
   import.meta.env.VITE_APP_URL, "https://live.wa.madhuratech.in", 3001, browserLocation, import.meta.env.PROD
 );

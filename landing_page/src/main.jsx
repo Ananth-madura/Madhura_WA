@@ -6,7 +6,9 @@ import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
 import './index.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const container = document.getElementById('root');
+
+const app = (
   <React.StrictMode>
     <ErrorBoundary>
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
@@ -17,3 +19,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   </React.StrictMode>
 );
 
+/* The marketing build prerenders every route to static HTML (scripts/prerender.mjs)
+   so crawlers that do not run JavaScript still see title, description, headings
+   and body text. For real users we intentionally keep a normal client render:
+   the page has mount-time UI (scroll reveals, timers, live mockups) that cannot
+   hydrate cleanly, and a plain render is deterministic and error-free. */
+ReactDOM.createRoot(container).render(app);

@@ -620,7 +620,7 @@ export const DEVELOPER_PAGES = [
     section: "Developers",
     renderer: "standard",
     meta: {
-      title: "Sandbox — Test Numbers, Simulated Inbound & Failure Injection | Madhura",
+      title: "Sandbox — Test Numbers & Simulated Inbound | Madhura",
       description:
         "Test numbers, simulated inbound messages and injectable failures that stay off Meta — so retries, errors and webhooks can be exercised safely.",
     },

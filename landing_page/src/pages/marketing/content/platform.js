@@ -600,9 +600,9 @@ export const PLATFORM_PAGES = [
     section: "Platform",
     renderer: "standard",
     meta: {
-      title: "Pricing — Plans, Metering and How Billing Works | Madhura",
+      title: "WhatsApp CRM Pricing — Plans & Billing | Madhura",
       description:
-        "What MADHURA meters — seats, branches and conversations — how Meta's conversation charges fit in, and how to compare the three tiers.",
+        "WhatsApp CRM pricing explained: what Madhura meters (seats, branches, conversations), how Meta's WhatsApp message charges fit in, and how to compare plans.",
     },
     hero: {
       badge: "Platform · Pricing",

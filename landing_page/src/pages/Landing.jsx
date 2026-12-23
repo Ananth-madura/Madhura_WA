@@ -36,6 +36,7 @@ import {
   Zap,
 } from "lucide-react";
 import { appUrl, LIVE_APP_URL } from "../config/site";
+import usePageMeta from "./marketing/usePageMeta";
 import BrandLogo from "../components/BrandLogo";
 import LandingFooter from "../components/LandingFooter";
 import LandingHeader from "../components/LandingHeader";
@@ -387,6 +388,56 @@ const INTEGRATION_CARDS = [
 
 const HERO_PERKS = ["Live Inbox", "Campaigns", "Automation", "CRM integration"];
 
+/* Homepage FAQ: content that matches real search questions. No FAQPage schema -
+   Google retired FAQ rich results for all sites in May 2026. */
+const HOME_FAQS = [
+  {
+    q: "What is Madhura?",
+    a: "Madhura is a WhatsApp CRM and automation platform for sales, support and marketing teams. It brings a shared team inbox, contacts, broadcast campaigns, templates, an AI chatbot, a flow builder and multi-branch reporting together in one workspace on the WhatsApp Business API.",
+  },
+  {
+    q: "What is a WhatsApp automation tool?",
+    a: "A WhatsApp automation tool sends and receives WhatsApp messages on rules instead of by hand: instant replies, drip sequences, reminders, chatbot answers and hand-offs to a human agent. Madhura's automation engine triggers on events such as a new lead, an order update or a payment reminder, then sends approved templates or replies within the customer service window.",
+  },
+  {
+    q: "How do I automate WhatsApp messages for my business?",
+    a: "Connect your WhatsApp Business number to Madhura, import or sync your contacts, then build a flow or automation with triggers, conditions and delays. Every automation can hand the conversation to your team when a customer replies. Broadcasts need opt-in consent and Meta-approved templates, and Madhura meters and throttles delivery with per-message status.",
+  },
+  {
+    q: "Is Madhura a WhatsApp CRM?",
+    a: "Yes. Every contact carries its conversation history, tags, lifecycle stage and deal pipeline, so sales and support work from the same record. Multi-branch management adds separate numbers, teams and reports per branch under one login.",
+  },
+  {
+    q: "Does Madhura work with the official WhatsApp Business API?",
+    a: "Madhura connects through Meta Cloud API (the official WhatsApp Business API) and also supports QR pairing and phone pairing code for setup. Templates are submitted to Meta for approval, and messaging is subject to WhatsApp's policies and per-message charges.",
+  },
+  {
+    q: "Can I manage multiple WhatsApp numbers or branches?",
+    a: "Yes. Multi-branch management lets one workspace run separate WhatsApp numbers, teams and reporting per branch. The Enterprise plan includes 50 branches, 150 seats and 50 numbers; larger deployments are quoted.",
+  },
+  {
+    q: "How much does Madhura cost?",
+    a: "Plans are Free (₹0), Starter (₹2,499), Growth (₹5,999), Business (₹17,499) and Enterprise (from ₹49,999) per month, excluding GST. WhatsApp message charges are billed separately. The pricing page lists what each tier includes.",
+  },
+  {
+    q: "How do I avoid getting my WhatsApp number blocked for broadcasts?",
+    a: "Send only to people who opted in, use Meta-approved templates for marketing messages, honour opt-outs immediately and avoid sudden message spikes. Madhura meters and throttles broadcasts and reports delivery, read and failure status per message. WhatsApp's own policies still apply to every message.",
+  },
+];
+
+/* Descriptive internal links from the homepage into the money pages. */
+const EXPLORE_LINKS = [
+  { label: "WhatsApp automation", to: "/product/automations" },
+  { label: "Shared team inbox", to: "/product/live-inbox" },
+  { label: "Broadcast campaigns", to: "/product/campaigns" },
+  { label: "AI chatbot", to: "/product/ai-chatbot" },
+  { label: "WhatsApp CRM", to: "/product/crm" },
+  { label: "WhatsApp Business API", to: "/platform/whatsapp-business-api" },
+  { label: "All features", to: "/features" },
+  { label: "Pricing", to: "/pricing" },
+  { label: "Docs", to: "/docs" },
+];
+
 /* ── Initial Mock Data for Local Storage Persistence ───────────────────────── */
 
 const INITIAL_HERO_CHATS = {
@@ -521,6 +572,13 @@ function FlowConnector() {
 /* ── Main Landing Page Component ──────────────────────────────────────────── */
 
 export default function Landing() {
+  usePageMeta({
+    title: "Madhura — WhatsApp CRM, Automation & Business API Platform",
+    description:
+      "Manage customer chats, broadcast campaigns, AI chatbots, flows and CRM workflows on WhatsApp. Multi-branch WhatsApp CRM & automation by Madhura.",
+    path: "/",
+  });
+
   // 1. Hero Chat state with LocalStorage persistence
   const [heroChats, setHeroChats] = useState(() => {
     try {
@@ -1254,9 +1312,9 @@ export default function Landing() {
               </div>
 
               <h1 className="text-4xl font-black leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[54px]">
-                Turn WhatsApp
+                WhatsApp CRM &amp;
                 <br />
-                conversations into
+                automation that powers
                 <br />
                 <span className={`${AMBER} drop-shadow-[0_2px_16px_rgba(245,166,35,0.28)]`}>
                   business workflows
@@ -1265,6 +1323,13 @@ export default function Landing() {
 
               <p className="max-w-md text-base leading-relaxed text-slate-300 sm:text-lg">
                 Manage conversations, campaigns, automation and customer events from one connected workspace.
+              </p>
+
+              <p className="max-w-md text-sm leading-relaxed text-slate-400">
+                <strong className="font-semibold text-slate-200">What is Madhura?</strong> Madhura is a
+                WhatsApp CRM and automation platform that unites a shared team inbox, contact management,
+                broadcast campaigns, an AI chatbot, flow automation and multi-branch reporting in one
+                workspace built on the WhatsApp Business API.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -1507,7 +1572,7 @@ export default function Landing() {
           <div className="mb-10 max-w-2xl">
             <Eyebrow>Features</Eyebrow>
             <h2 className={`mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[40px] ${INK}`}>
-              Powerful features for real business communication.
+              WhatsApp automation features for real business communication.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-500 sm:text-base">
               Manage customers, run campaigns, use templates, collaborate with your team and get complete visibility
@@ -1927,7 +1992,7 @@ export default function Landing() {
               <h2 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-[30px] xl:text-[36px]">
                 Turn business events into
                 <br />
-                <span className={`${AMBER} drop-shadow-[0_2px_16px_rgba(245,166,35,0.28)]`}>WhatsApp actions.</span>
+                <span className={`${AMBER} drop-shadow-[0_2px_16px_rgba(245,166,35,0.28)]`}>WhatsApp automation.</span>
               </h2>
 
               <p className="max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -2156,7 +2221,48 @@ export default function Landing() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────────────
-          SECTION 6: PRE-FOOTER CONVERSION SECTION
+          SECTION 6: FAQ + INTERNAL LINKS
+          ───────────────────────────────────────────────────────────────────── */}
+      <section id="faq" className="border-t border-slate-200 bg-white py-16 lg:py-20">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className={`mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl ${INK}`}>
+              WhatsApp CRM and automation questions, answered.
+            </h2>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-3xl divide-y divide-slate-200">
+            {HOME_FAQS.map(({ q, a }) => (
+              <details key={q} className="group py-4">
+                <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold ${INK}`}>
+                  {q}
+                  <Plus size={16} className="shrink-0 text-azure-600 transition group-open:rotate-45" />
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500">{a}</p>
+              </details>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-slate-200 bg-[#f7f9fe] p-6">
+            <h3 className={`text-sm font-bold ${INK}`}>Explore Madhura</h3>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {EXPLORE_LINKS.map(({ label, to }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="font-semibold text-azure-600 transition hover:text-azure-700 hover:underline"
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────────────
+          SECTION 7: PRE-FOOTER CONVERSION SECTION
           ───────────────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-[#060d2b] py-20 text-white lg:py-24">
         <div
@@ -2192,7 +2298,7 @@ export default function Landing() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────────────
-          SECTION 7: LANDING FOOTER
+          SECTION 8: LANDING FOOTER
           ───────────────────────────────────────────────────────────────────── */}
       <LandingFooter />
 

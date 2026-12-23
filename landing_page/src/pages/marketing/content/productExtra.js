@@ -577,7 +577,7 @@ export const PRODUCT_EXTRA_PAGES = {
     wordCount: 850,
     link: { label: "See pricing", to: "/pricing" },
     meta: {
-      title: "Multi-Branch Management — Separate WhatsApp Inboxes Per Branch | Madhura",
+      title: "Multi-Branch Management — Separate WhatsApp Inboxes | Madhura",
       description:
         "Separate inboxes, team members, business hours and templates per branch with routing rules, optional shared contact directory, branch-level reporting and one consolidated invoice.",
     },

@@ -2,6 +2,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import MarketingLayout from "./MarketingLayout";
 import usePageMeta from "./usePageMeta";
 import { getPageByPath } from "./content/index";
+import { SITE_URL } from "../../config/site";
 import StandardRenderer from "./renderers/StandardRenderer";
 import ContactRenderer from "./renderers/ContactRenderer";
 import CareersRenderer from "./renderers/CareersRenderer";
@@ -36,6 +37,44 @@ const RENDERERS = {
   compare: CompareRenderer,
 };
 
+const titleCase = (value) =>
+  value
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+
+/** Home > Section > Page, with absolute URLs as Google requires. */
+function breadcrumbJsonLd(page) {
+  const segments = (page?.path || "").split("/").filter(Boolean);
+  if (!segments.length) return undefined;
+
+  const pageName = (page.meta?.title || segments[segments.length - 1])
+    .split(" | ")[0]
+    .split(" — ")[0]
+    .trim();
+
+  let current = "";
+  const crumbs = segments.map((segment, index) => {
+    current += `/${segment}`;
+    const isLast = index === segments.length - 1;
+    return {
+      "@type": "ListItem",
+      position: index + 2,
+      name: isLast ? pageName : titleCase(segment),
+      item: `${SITE_URL}${current}`,
+    };
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      ...crumbs,
+    ],
+  };
+}
+
 export default function MarketingPage() {
   const { pathname } = useLocation();
   const page = getPageByPath(pathname);
@@ -44,6 +83,7 @@ export default function MarketingPage() {
     title: page?.meta?.title || "Madhura — WhatsApp CRM & Automation",
     description: page?.meta?.description,
     path: page?.path,
+    jsonLd: breadcrumbJsonLd(page),
   });
 
   if (!page) return <Navigate to="/" replace />;

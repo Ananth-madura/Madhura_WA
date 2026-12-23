@@ -1,0 +1,68 @@
+# Madhura
+
+> Madhura is a WhatsApp CRM and automation platform for sales, support and marketing teams. It combines a shared team inbox, contact management, broadcast campaigns, template management, a flow builder, an AI chatbot, an automation engine, analytics and multi-branch management in one workspace built around the WhatsApp Business API.
+
+## Key facts
+
+- Product: WhatsApp CRM and automation software, delivered as a web application
+- Core modules: shared team inbox, contacts and groups, broadcast campaigns, templates, flow builder, AI chatbot, automation engine, analytics and reports, WhatsApp CRM, multi-branch management
+- WhatsApp connectivity: Meta Cloud API (the official WhatsApp Business API), QR pairing and phone pairing code, plus REST API integration
+- Pricing (per month, excluding GST; WhatsApp message charges are separate): Free Rs 0, Starter Rs 2,499, Growth Rs 5,999, Business Rs 17,499, Enterprise from Rs 49,999
+- Website: https://wa.madhuratech.in/
+
+## Main pages
+
+- [Home](https://wa.madhuratech.in/): What Madhura does, feature overview, integrations and pricing summary
+- [Features](https://wa.madhuratech.in/features): The full WhatsApp CRM feature set
+- [Docs](https://wa.madhuratech.in/docs): Product and API documentation
+- [Pricing](https://wa.madhuratech.in/pricing): Plans, limits and what each tier includes
+- [FAQs](https://wa.madhuratech.in/faqs): Answers to common questions
+- [Compare](https://wa.madhuratech.in/compare): How Madhura compares with other approaches
+- [Contact](https://wa.madhuratech.in/company/contact): Talk to the team
+
+## Product
+
+- [Shared team inbox](https://wa.madhuratech.in/product/live-inbox)
+- [Contact management](https://wa.madhuratech.in/product/contacts)
+- [Broadcast campaigns](https://wa.madhuratech.in/product/campaigns)
+- [Template management](https://wa.madhuratech.in/product/templates)
+- [Flow builder](https://wa.madhuratech.in/product/flows)
+- [AI chatbot](https://wa.madhuratech.in/product/ai-chatbot)
+- [Automation engine](https://wa.madhuratech.in/product/automations)
+- [Analytics and reports](https://wa.madhuratech.in/product/analytics)
+- [WhatsApp CRM](https://wa.madhuratech.in/product/crm)
+- [Multi-branch management](https://wa.madhuratech.in/product/multi-branch)
+
+## Platform and developers
+
+- [WhatsApp Business API](https://wa.madhuratech.in/platform/whatsapp-business-api): Connecting Madhura to WhatsApp
+- [Integrations](https://wa.madhuratech.in/platform/integrations)
+- [Multi-tenant architecture](https://wa.madhuratech.in/platform/multi-tenant)
+- [Roles and permissions](https://wa.madhuratech.in/platform/roles-permissions)
+- [Developer docs](https://wa.madhuratech.in/developers): API reference, webhooks, SDKs, sandbox
+- [Changelog](https://wa.madhuratech.in/changelog)
+
+## Solutions and industries
+
+- [For enterprises](https://wa.madhuratech.in/solutions/enterprise)
+- [For small businesses](https://wa.madhuratech.in/solutions/small-business)
+- [For sales teams](https://wa.madhuratech.in/solutions/sales-teams)
+- [For marketing teams](https://wa.madhuratech.in/solutions/marketing-teams)
+- [For customer support](https://wa.madhuratech.in/solutions/customer-support)
+- [E-commerce and retail](https://wa.madhuratech.in/industries/ecommerce)
+- [Healthcare](https://wa.madhuratech.in/industries/healthcare)
+- [Education](https://wa.madhuratech.in/industries/education)
+- [Real estate](https://wa.madhuratech.in/industries/real-estate)
+- [Agencies](https://wa.madhuratech.in/industries/agencies)
+
+## Company and trust
+
+- [About](https://wa.madhuratech.in/company/about)
+- [Careers](https://wa.madhuratech.in/company/careers)
+- [News](https://wa.madhuratech.in/news)
+- [Trust center](https://wa.madhuratech.in/trust)
+- [Security](https://wa.madhuratech.in/trust/security)
+- [Privacy policy](https://wa.madhuratech.in/legal/privacy)
+- [Terms](https://wa.madhuratech.in/legal/terms)
+- [Support](https://wa.madhuratech.in/support)
+- [Status](https://wa.madhuratech.in/status)

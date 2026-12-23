@@ -427,7 +427,7 @@ export const PRODUCT_PAGES = [
     section: "Product",
     renderer: "standard",
     meta: {
-      title: "Automations — Event-Driven WhatsApp Journeys | Madhura",
+      title: "WhatsApp Automation Tool — Event-Driven Journeys | Madhura",
       description:
         "Build event-driven WhatsApp journeys: triggers, conditions, delays, drip sequences, reminders and payment follow-ups with full run history.",
     },

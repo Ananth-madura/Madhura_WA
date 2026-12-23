@@ -7,7 +7,7 @@ export const FEATURE_PAGES = [
     section: "Product",
     renderer: "standard",
     meta: {
-      title: "Features — The Full MADHURA Capability Map | Madhura",
+      title: "WhatsApp CRM Features — The Full Capability Map | Madhura",
       description:
         "Every module on one page: shared inbox, contacts, campaigns, templates, automations, Flows, AI chatbot, analytics, multi-branch, roles and billing.",
     },
