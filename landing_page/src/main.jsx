@@ -6,6 +6,9 @@ import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
 import './index.css';
 
+// Reveal animations only hide content while JS can bring it back.
+document.documentElement.classList.remove('no-js');
+
 const container = document.getElementById('root');
 
 const app = (

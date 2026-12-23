@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import { appUrl, LIVE_APP_URL } from "../config/site";
 import usePageMeta from "./marketing/usePageMeta";
+import Reveal from "../components/Reveal";
 import BrandLogo from "../components/BrandLogo";
 import LandingFooter from "../components/LandingFooter";
 import LandingHeader from "../components/LandingHeader";
@@ -119,44 +120,7 @@ function WhatsAppGlyph({ className = "h-5 w-5" }) {
   );
 }
 
-/* ── Tiny scroll-reveal wrapper (IntersectionObserver, no dependency) ───────── */
-
-function Reveal({ delay = 0, as: Tag = "div", className = "", children, ...rest }) {
-  const ref = React.useRef(null);
-  const [shown, setShown] = React.useState(false);
-
-  React.useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <Tag
-      ref={ref}
-      className={`${className} transition-all duration-700 ease-out ${shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-        }`}
-      style={{ transitionDelay: `${delay}ms` }}
-      {...rest}
-    >
-      {children}
-    </Tag>
-  );
-}
+/* ── Scroll-reveal comes from the shared component (src/components/Reveal.jsx) ── */
 
 /* ── 3D-Styled Glossy Blue Icons for the product overview cards ────────────── */
 
@@ -1305,7 +1269,7 @@ export default function Landing() {
         <Container className="relative z-10 py-14 lg:py-20">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Column */}
-            <div className="space-y-6 lg:col-span-5">
+            <div className="hero-stagger space-y-6 lg:col-span-5">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#f5a623]" />
                 <span>WhatsApp CRM &amp; Automation</span>
@@ -1339,10 +1303,10 @@ export default function Landing() {
                     playAppSound("click");
                     setShowDemoModal(true);
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-azure-600 px-7 py-3.5 text-sm font-bold text-white shadow-[0_14px_32px_rgba(37,99,235,0.4)] transition hover:bg-azure-700 hover:scale-[1.03] active:scale-95 sm:text-base"
+                  className="btn-sheen group inline-flex items-center justify-center gap-2 rounded-full bg-azure-600 px-7 py-3.5 text-sm font-bold text-white shadow-[0_14px_32px_rgba(37,99,235,0.4)] transition hover:bg-azure-700 hover:scale-[1.03] active:scale-95 sm:text-base"
                 >
                   <span>Book a Demo</span>
-                  <ArrowRight size={16} />
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
                 </button>
 
                 <a
@@ -1527,16 +1491,16 @@ export default function Landing() {
           ───────────────────────────────────────────────────────────────────── */}
       <section id="features" className="bg-white py-16 lg:py-20">
         <Container>
-          <div className="mx-auto mb-12 max-w-3xl space-y-3 text-center">
+          <Reveal className="mx-auto mb-12 max-w-3xl space-y-3 text-center">
             <Eyebrow>Product Overview</Eyebrow>
             <h2 className={`text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[40px] ${INK}`}>
               Everything you need to manage WhatsApp at scale.
             </h2>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PRODUCT_CARDS.map(({ title, Icon }, idx) => (
-              <Reveal key={title} delay={idx * 120}>
+              <Reveal key={title} delay={idx * 120} variant="scale">
                 <div className="group relative flex h-full aspect-[4/3] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(120%_110%_at_0%_0%,#17306b_0%,#0a1436_58%,#070f28_100%)] p-5 shadow-[0_24px_50px_-24px_rgba(10,20,54,0.75)] transition duration-300 hover:-translate-y-2 hover:border-azure-400/40 hover:shadow-[0_34px_64px_-24px_rgba(37,99,235,0.55)]">
                   {/* Glow sweep on hover */}
                   <span
@@ -2127,7 +2091,7 @@ export default function Landing() {
           ───────────────────────────────────────────────────────────────────── */}
       <section id="integrations" className="bg-white py-16 lg:py-20">
         <Container>
-          <div className="mx-auto mb-12 max-w-3xl space-y-3 text-center">
+          <Reveal className="mx-auto mb-12 max-w-3xl space-y-3 text-center">
             <Eyebrow>Integrations</Eyebrow>
             <h2 className={`text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[40px] ${INK}`}>
               Keep WhatsApp connected to the systems you already use.
@@ -2136,7 +2100,7 @@ export default function Landing() {
               Connect Madhura with your CRM through APIs, webhooks and event-driven integrations, allowing customer
               and business events to move between your systems and WhatsApp workflows.
             </p>
-          </div>
+          </Reveal>
 
           {/* CRM → Madhura → WhatsApp bridge (animated flow lines) */}
           <div className="mx-auto mb-14 max-w-5xl rounded-3xl border border-slate-200 bg-[#f7f9fe] p-6 sm:p-8">
@@ -2225,12 +2189,12 @@ export default function Landing() {
           ───────────────────────────────────────────────────────────────────── */}
       <section id="faq" className="border-t border-slate-200 bg-white py-16 lg:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
+          <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow>FAQ</Eyebrow>
             <h2 className={`mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl ${INK}`}>
               WhatsApp CRM and automation questions, answered.
             </h2>
-          </div>
+          </Reveal>
 
           <div className="mx-auto mt-10 max-w-3xl divide-y divide-slate-200">
             {HOME_FAQS.map(({ q, a }) => (
@@ -2271,7 +2235,7 @@ export default function Landing() {
         />
 
         <Container className="relative z-10">
-          <div className="mx-auto max-w-3xl space-y-5 text-center">
+          <Reveal className="mx-auto max-w-3xl space-y-5 text-center">
             <h2 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-[44px]">
               Make WhatsApp part of your business workflow.
             </h2>
@@ -2287,13 +2251,13 @@ export default function Landing() {
                   playAppSound("click");
                   setShowDemoModal(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-azure-600 px-8 py-4 text-sm font-bold text-white shadow-[0_18px_40px_rgba(37,99,235,0.42)] transition hover:bg-azure-700 hover:scale-[1.03] active:scale-95 sm:text-base"
+                className="btn-sheen inline-flex items-center gap-2 rounded-full bg-azure-600 px-8 py-4 text-sm font-bold text-white shadow-[0_18px_40px_rgba(37,99,235,0.42)] transition hover:bg-azure-700 hover:scale-[1.03] active:scale-95 sm:text-base"
               >
                 <span>Book a Demo</span>
                 <ArrowRight size={16} />
               </button>
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
 

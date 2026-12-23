@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Landing from "./pages/Landing";
 import MarketingPage from "./pages/marketing/MarketingPage";
 import ScrollToTop from "./pages/marketing/ScrollToTop";
@@ -17,49 +18,70 @@ import { ALIASES, ROUTES, SECTION_ROUTES } from "./pages/marketing/content/index
    /portal forward the browser to the `frontend` workspace (config/site.js).
    ───────────────────────────────────────────────────────────────────────────── */
 
+/* Fades routed content in after client-side navigation. The first render (and
+   the prerendered HTML) stays animation-free, so the initial paint is instant
+   and the static snapshot never captures a half-faded page. */
+function RouteTransition({ children }) {
+  const { pathname } = useLocation();
+  const isFirstRender = useRef(true);
+  const transitionKey = isFirstRender.current ? "initial" : pathname;
+
+  useLayoutEffect(() => {
+    isFirstRender.current = false;
+  });
+
+  return (
+    <div key={transitionKey} className={transitionKey === "initial" ? undefined : "route-enter"}>
+      {children}
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <>
       <ScrollToTop />
-      <Routes>
-        {/* Workspace hand-off */}
-        <Route path="/login" element={<ExternalRedirect to="/login" />} />
-        <Route path="/signup" element={<ExternalRedirect to="/signup" />} />
-        <Route path="/whatsapp/*" element={<ExternalRedirect />} />
-        <Route path="/dashboard/*" element={<ExternalRedirect to="/whatsapp" />} />
-        <Route path="/portal/*" element={<ExternalRedirect />} />
+      <RouteTransition>
+        <Routes>
+          {/* Workspace hand-off */}
+          <Route path="/login" element={<ExternalRedirect to="/login" />} />
+          <Route path="/signup" element={<ExternalRedirect to="/signup" />} />
+          <Route path="/whatsapp/*" element={<ExternalRedirect />} />
+          <Route path="/dashboard/*" element={<ExternalRedirect to="/whatsapp" />} />
+          <Route path="/portal/*" element={<ExternalRedirect />} />
 
-        {/* The landing page */}
-        <Route path="/" element={<Landing />} />
+          {/* The landing page */}
+          <Route path="/" element={<Landing />} />
 
-        {/* One route per content page */}
-        {ROUTES.map((path) => (
-          <Route key={path} path={path} element={<MarketingPage />} />
-        ))}
+          {/* One route per content page */}
+          {ROUTES.map((path) => (
+            <Route key={path} path={path} element={<MarketingPage />} />
+          ))}
 
-        {/* /product, /company and /legal resolve to their first child */}
-        {SECTION_ROUTES.map(([from, to]) => (
-          <Route key={from} path={from} element={<Navigate to={to} replace />} />
-        ))}
+          {/* /product, /company and /legal resolve to their first child */}
+          {SECTION_ROUTES.map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
 
-        {/* Legacy and short aliases — old links keep working */}
-        {Object.entries(ALIASES).map(([from, to]) => (
-          <Route key={from} path={from} element={<Navigate to={to} replace />} />
-        ))}
+          {/* Legacy and short aliases — old links keep working */}
+          {Object.entries(ALIASES).map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
 
-        {/* Unknown paths inside a public section go home instead of dead-ending */}
-        {["/product", "/company", "/legal", "/com", "/solutions", "/industries", "/platform", "/developers", "/support", "/trust"].map(
-          (section) => (
-            <Route
-              key={section}
-              path={`${section}/*`}
-              element={<Navigate to="/" replace />}
-            />
-          )
-        )}
+          {/* Unknown paths inside a public section go home instead of dead-ending */}
+          {["/product", "/company", "/legal", "/com", "/solutions", "/industries", "/platform", "/developers", "/support", "/trust"].map(
+            (section) => (
+              <Route
+                key={section}
+                path={`${section}/*`}
+                element={<Navigate to="/" replace />}
+              />
+            )
+          )}
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </RouteTransition>
     </>
   );
 }

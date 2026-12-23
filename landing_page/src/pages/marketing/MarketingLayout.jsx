@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Menu, X } from "lucide-react";
 import { appUrl, isSignedIn } from "../../config/site";
 import SiteFooter from "../../components/SiteFooter"; // used by the commented-out footer below
 import LandingHeader from "../../components/LandingHeader";
@@ -87,24 +87,27 @@ function DesktopMenu({ item, open, onToggle, onClose }) {
   );
 }
 
-function Breadcrumbs({ page }) {
+function Breadcrumbs({ page, light = false }) {
   if (!page) return null;
+  const tone = light
+    ? { base: "mb-4 text-xs text-slate-500", link: "hover:text-brand-navy transition", separator: "text-slate-400", section: "text-slate-600", current: "text-slate-800 font-medium" }
+    : { base: "mb-4 text-xs text-slate-400", link: "hover:text-blue-300 transition", separator: "text-slate-500", section: "text-slate-300", current: "text-slate-200 font-medium" };
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 text-xs text-slate-400">
+    <nav aria-label="Breadcrumb" className={tone.base}>
       <ol className="flex flex-wrap items-center gap-1.5">
         <li>
-          <Link to="/" className="hover:text-blue-300 transition">
+          <Link to="/" className={tone.link}>
             Home
           </Link>
         </li>
         <li aria-hidden="true">/</li>
         {page.section === "Documentation" ? (
-          <li className="text-slate-200 font-medium">Documentation</li>
+          <li className={tone.current}>Documentation</li>
         ) : (
           <>
-            <li className="text-slate-300">{page.section}</li>
+            <li className={tone.section}>{page.section}</li>
             <li aria-hidden="true">/</li>
-            <li className="text-slate-200 font-medium">
+            <li className={tone.current}>
               {page.meta?.title?.split("—")[0]?.split("|")[0]?.trim() || page.path}
             </li>
           </>
@@ -112,6 +115,224 @@ function Breadcrumbs({ page }) {
       </ol>
     </nav>
   );
+}
+
+/* ── Hero variants ────────────────────────────────────────────────────────────
+   Each page family opens differently so 87 URLs do not look like one page:
+     editorial  product / platform / developers  (dark, left, points rail)
+     centered   solutions / industries / resources (dark, centered, chip points)
+     statement  company                           (dark, oversized statement)
+     document   trust / legal / support / docs     (light, compact, ruled)
+   ──────────────────────────────────────────────────────────────────────────── */
+
+const HERO_VARIANTS = {
+  Product: "editorial",
+  Platform: "editorial",
+  Developers: "editorial",
+  Solutions: "centered",
+  Industries: "centered",
+  Resources: "centered",
+  Company: "statement",
+  Trust: "document",
+  Legal: "document",
+  Support: "document",
+  Documentation: "document",
+};
+
+function HeroActions({ page, dark = true }) {
+  return (
+    <div className="mt-7 flex flex-wrap items-center gap-3">
+      <Link
+        to={page.hero.primaryCta.to}
+        className="btn-sheen group inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-xl shadow-blue-600/25 transition hover:-translate-y-0.5 active:scale-95"
+      >
+        {page.hero.primaryCta.label}
+        <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+      </Link>
+      <Link
+        to={page.hero.secondaryCta.to}
+        className={
+          dark
+            ? "inline-flex items-center gap-2 border border-white/15 hover:border-white/30 hover:bg-white/5 text-slate-100 font-semibold text-sm px-7 py-3.5 rounded-full transition"
+            : "inline-flex items-center gap-2 border border-slate-300 hover:border-brand-navy/40 hover:bg-slate-50 text-slate-700 font-semibold text-sm px-7 py-3.5 rounded-full transition"
+        }
+      >
+        {page.hero.secondaryCta.label}
+      </Link>
+    </div>
+  );
+}
+
+function HeroBadge({ children }) {
+  return (
+    <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-blue-300 bg-blue-500/10 border border-blue-400/20 rounded-full px-3 py-1.5">
+      <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
+      {children}
+    </span>
+  );
+}
+
+function EditorialHero({ page }) {
+  return (
+    <section className="relative overflow-hidden bg-[#050e2f] text-white border-b border-white/[0.08]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_10%_0%,rgba(37,99,235,0.28),transparent_62%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-brand-gold/10 blur-3xl"
+      />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16">
+        <Breadcrumbs page={page} />
+        <div className="grid lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-8 hero-stagger">
+            <HeroBadge>{page.hero.badge}</HeroBadge>
+            <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] max-w-3xl">
+              {page.hero.title}
+            </h1>
+            <span aria-hidden="true" className="mt-5 block h-px w-16 bg-brand-gold/70" />
+            <p className="mt-5 text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
+              {page.hero.subtitle}
+            </p>
+            <HeroActions page={page} />
+          </div>
+          <ul className="lg:col-span-4 space-y-2.5 lg:border-l lg:border-white/10 lg:pl-8">
+            {(page.hero.points || []).map((point) => (
+              <li key={point} className="flex items-start gap-2.5 text-sm text-slate-300">
+                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-gold shrink-0" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CenteredHero({ page }) {
+  return (
+    <section className="relative overflow-hidden bg-[#050e2f] text-white border-b border-white/[0.08]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_55%_at_50%_0%,rgba(37,99,235,0.32),transparent_70%)]"
+      />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
+        <Breadcrumbs page={page} />
+        <div className="mx-auto max-w-3xl text-center hero-stagger">
+          <HeroBadge>{page.hero.badge}</HeroBadge>
+          <h1 className="mt-5 text-3xl sm:text-4xl lg:text-[52px] font-black tracking-tight leading-[1.06]">
+            {page.hero.title}
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-sm sm:text-base text-slate-400 leading-relaxed">
+            {page.hero.subtitle}
+          </p>
+          <div className="flex justify-center">
+            <HeroActions page={page} />
+          </div>
+          {page.hero.points?.length > 0 && (
+            <ul className="mt-8 flex flex-wrap justify-center gap-2">
+              {page.hero.points.map((point) => (
+                <li
+                  key={point}
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-slate-300"
+                >
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StatementHero({ page }) {
+  return (
+    <section className="relative overflow-hidden bg-[#050e2f] text-white border-b border-white/[0.08]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_100%_0%,rgba(252,189,22,0.14),transparent_60%)]"
+      />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20">
+        <Breadcrumbs page={page} />
+        <div className="hero-stagger">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-gold">
+            {page.hero.badge}
+          </p>
+          <h1 className="mt-4 max-w-4xl text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.02]">
+            {page.hero.title}
+          </h1>
+          <p className="mt-6 max-w-2xl text-sm sm:text-base text-slate-400 leading-relaxed">
+            {page.hero.subtitle}
+          </p>
+          <HeroActions page={page} />
+        </div>
+        {page.hero.points?.length > 0 && (
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6">
+            {page.hero.points.map((point) => (
+              <li key={point} className="flex items-center gap-2 text-sm text-slate-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function DocumentHero({ page }) {
+  return (
+    <section className="bg-white border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+        <Breadcrumbs page={page} light />
+        <div className="hero-stagger">
+          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">
+            <span aria-hidden="true" className="h-px w-6 bg-brand-gold" />
+            {page.hero.badge}
+          </p>
+          <h1 className="mt-3 max-w-3xl text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-brand-navy leading-tight">
+            {page.hero.title}
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
+            {page.hero.subtitle}
+          </p>
+          <HeroActions page={page} dark={false} />
+          {page.hero.points?.length > 0 && (
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-4">
+              {page.hero.points.map((point) => (
+                <li key={point} className="flex items-center gap-2 text-xs text-slate-500">
+                  <Check size={13} className="text-brand-gold" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MarketingHero({ page }) {
+  if (!page?.hero) {
+    return (
+      <section className="bg-[#050e2f] text-white border-b border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10">
+          <Breadcrumbs page={page} />
+        </div>
+      </section>
+    );
+  }
+  const variant = HERO_VARIANTS[page.section] || "editorial";
+  if (variant === "centered") return <CenteredHero page={page} />;
+  if (variant === "statement") return <StatementHero page={page} />;
+  if (variant === "document") return <DocumentHero page={page} />;
+  return <EditorialHero page={page} />;
 }
 
 export default function MarketingLayout({ children, page }) {
@@ -282,56 +503,7 @@ export default function MarketingLayout({ children, page }) {
       <LandingHeader />
 
       <main id="main-content">
-        {page?.hero ? (
-          <section className="bg-[#050e2f] text-white border-b border-white/[0.08]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16">
-              <Breadcrumbs page={page} />
-              <div className="grid lg:grid-cols-12 gap-10 items-end">
-                <div className="lg:col-span-8">
-                  <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-blue-300 bg-blue-500/10 border border-blue-400/20 rounded-full px-3 py-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                    {page.hero.badge}
-                  </span>
-                  <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1]">
-                    {page.hero.title}
-                  </h1>
-                  <p className="mt-5 text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
-                    {page.hero.subtitle}
-                  </p>
-                  <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <Link
-                      to={page.hero.primaryCta.to}
-                      className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-xl shadow-blue-600/25 transition hover:scale-105 active:scale-95"
-                    >
-                      {page.hero.primaryCta.label}
-                      <ArrowRight size={16} />
-                    </Link>
-                    <Link
-                      to={page.hero.secondaryCta.to}
-                      className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-slate-100 font-semibold text-sm px-7 py-3.5 rounded-full transition"
-                    >
-                      {page.hero.secondaryCta.label}
-                    </Link>
-                  </div>
-                </div>
-                <ul className="lg:col-span-4 space-y-2.5">
-                  {page.hero.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5 text-sm text-slate-300">
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-500 shrink-0" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-        ) : (
-          <section className="bg-[#050e2f] text-white border-b border-white/[0.08]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10">
-              <Breadcrumbs page={page} />
-            </div>
-          </section>
-        )}
+        <MarketingHero page={page} />
 
         {children}
       </main>

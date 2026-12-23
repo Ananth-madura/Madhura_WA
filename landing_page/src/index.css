@@ -44,6 +44,13 @@
     --shadow-card: 0 6px 22px hsl(222 72% 13% / 0.09);
     --shadow-card-hover: 0 14px 32px hsl(222 72% 13% / 0.15);
     --gradient-navy: linear-gradient(115deg, hsl(var(--brand-navy)) 0%, hsl(var(--brand-mid)) 54%, hsl(var(--brand-deep)) 100%);
+
+    /* Motion tokens: one easing family so every transition feels related. */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --dur-fast: 180ms;
+    --dur-base: 420ms;
+    --dur-slow: 720ms;
   }
 
   html { scroll-behavior: smooth; }
@@ -91,9 +98,27 @@
     box-shadow: 0 12px 26px hsl(var(--brand-gold) / 0.35);
   }
 
+  /* Keyboard focus is always visible; mouse clicks stay clean. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--brand-gold));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
   ::selection {
     background: hsl(var(--brand-gold));
     color: hsl(var(--brand-mid));
+  }
+
+  /* Motion is an enhancement: honour the OS preference everywhere. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
@@ -109,5 +134,95 @@
   }
   .btn-navy {
     @apply inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5;
+  }
+
+  /* ── Scroll reveal ─────────────────────────────────────────────────────
+     Content stays in the DOM and readable; only opacity/transform animate.
+     Variants let one observer drive several entrance languages. */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity var(--dur-slow) var(--ease-out-expo),
+      transform var(--dur-slow) var(--ease-out-expo),
+      filter var(--dur-slow) var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .reveal[data-variant="left"] { transform: translate3d(-28px, 0, 0); }
+  .reveal[data-variant="right"] { transform: translate3d(28px, 0, 0); }
+  .reveal[data-variant="scale"] { transform: scale(0.94); }
+  .reveal[data-variant="blur"] { filter: blur(10px); transform: translate3d(0, 12px, 0); }
+  .reveal.is-visible { opacity: 1; transform: none; filter: none; }
+
+  /* Without JavaScript the reveal must never hide content. */
+  .no-js .reveal,
+  .no-js .hero-stagger > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+
+  /* ── Link underline draw ─────────────────────────────────────────────── */
+  .link-draw { position: relative; }
+  .link-draw::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 2px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+  .link-draw:hover::after,
+  .link-draw:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* ── Primary button sheen ────────────────────────────────────────────── */
+  .btn-sheen { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.32) 50%, transparent 68%);
+    transform: translateX(-130%);
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .btn-sheen:hover::before { transform: translateX(130%); }
+
+  /* ── Accordion (height animation without measuring) ──────────────────── */
+  .accordion-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur-base) var(--ease-out-expo);
+  }
+  .accordion-body > div { overflow: hidden; }
+  .accordion-body[data-open="true"] { grid-template-rows: 1fr; }
+
+  /* ── Route transition: only applied on client-side navigation ───────── */
+  .route-enter { animation: route-in var(--dur-base) var(--ease-out-expo) both; }
+  @keyframes route-in {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ── Landing hero entrance ──────────────────────────────────────────── */
+  .hero-stagger > * { animation: hero-in var(--dur-slow) var(--ease-out-expo) both; }
+  .hero-stagger > *:nth-child(1) { animation-delay: 60ms; }
+  .hero-stagger > *:nth-child(2) { animation-delay: 140ms; }
+  .hero-stagger > *:nth-child(3) { animation-delay: 220ms; }
+  .hero-stagger > *:nth-child(4) { animation-delay: 300ms; }
+  .hero-stagger > *:nth-child(5) { animation-delay: 380ms; }
+  .hero-stagger > *:nth-child(6) { animation-delay: 460ms; }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+    to { opacity: 1; transform: none; }
   }
 }
