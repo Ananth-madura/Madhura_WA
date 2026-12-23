@@ -75,6 +75,36 @@ function breadcrumbJsonLd(page) {
   };
 }
 
+/** Article schema for long-form guide pages (page.article = { published }). */
+function articleJsonLd(page) {
+  if (!page?.article) return null;
+  return {
+    "@type": "Article",
+    headline: (page.meta?.title || "").split(" | ")[0],
+    description: page.meta?.description,
+    datePublished: page.article.published,
+    dateModified: page.article.updated || page.article.published,
+    author: { "@type": "Organization", name: "Madhura", url: `${SITE_URL}/` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    image: `${SITE_URL}/og-cover.png`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${page.path}` },
+  };
+}
+
+function pageJsonLd(page) {
+  const nodes = [];
+  const crumbs = breadcrumbJsonLd(page);
+  if (crumbs) {
+    const rest = { ...crumbs };
+    delete rest["@context"];
+    nodes.push(rest);
+  }
+  const article = articleJsonLd(page);
+  if (article) nodes.push(article);
+  if (!nodes.length) return undefined;
+  return { "@context": "https://schema.org", "@graph": nodes };
+}
+
 export default function MarketingPage() {
   const { pathname } = useLocation();
   const page = getPageByPath(pathname);
@@ -83,7 +113,8 @@ export default function MarketingPage() {
     title: page?.meta?.title || "Madhura — WhatsApp CRM & Automation",
     description: page?.meta?.description,
     path: page?.path,
-    jsonLd: breadcrumbJsonLd(page),
+    type: page?.article ? "article" : "website",
+    jsonLd: pageJsonLd(page),
   });
 
   if (!page) return <Navigate to="/" replace />;

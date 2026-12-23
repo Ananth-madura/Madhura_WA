@@ -157,13 +157,22 @@ export default function BlogRenderer({ page }) {
                   </div>
 
                   <div className="mt-8">
-                    <button
-                      type="button"
-                      onClick={() => setActiveArticleModal(featured)}
-                      className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-6 py-3 rounded-full transition shadow-lg shadow-blue-500/30"
-                    >
-                      Read In-Depth Analysis <ArrowRight size={15} />
-                    </button>
+                    {featured.path ? (
+                      <Link
+                        to={featured.path}
+                        className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-6 py-3 rounded-full transition shadow-lg shadow-blue-500/30"
+                      >
+                        Read In-Depth Analysis <ArrowRight size={15} />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setActiveArticleModal(featured)}
+                        className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-6 py-3 rounded-full transition shadow-lg shadow-blue-500/30"
+                      >
+                        Read In-Depth Analysis <ArrowRight size={15} />
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -193,44 +202,50 @@ export default function BlogRenderer({ page }) {
           </div>
 
           <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredArticles.map((article) => (
-              <article
-                key={article.id}
-                onClick={() => setActiveArticleModal(article)}
-                className="cursor-pointer group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-blue-400 hover:shadow-card transition-all"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">
-                      {article.category}
-                    </span>
-                    <span className="text-slate-400 flex items-center gap-1">
-                      <Clock size={12} /> {article.readTime}
-                    </span>
-                  </div>
-
-                  <h4 className="mt-3 text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition leading-snug">
-                    {article.title}
-                  </h4>
-
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                    {article.summary}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2">
-                    <div className="h-5 w-5 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-[10px]">
-                      {article.author?.charAt(0) || "M"}
+            {filteredArticles.map((article) => {
+              const Card = article.path ? Link : "article";
+              const cardProps = article.path
+                ? { to: article.path }
+                : { onClick: () => setActiveArticleModal(article) };
+              return (
+                <Card
+                  key={article.id}
+                  {...cardProps}
+                  className="cursor-pointer group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-blue-400 hover:shadow-card transition-all"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">
+                        {article.category}
+                      </span>
+                      <span className="text-slate-400 flex items-center gap-1">
+                        <Clock size={12} /> {article.readTime}
+                      </span>
                     </div>
-                    <span className="text-slate-700 font-medium">{article.author}</span>
+
+                    <h4 className="mt-3 text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition leading-snug">
+                      {article.title}
+                    </h4>
+
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                      {article.summary}
+                    </p>
                   </div>
-                  <span className="font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    Read <ArrowRight size={12} />
-                  </span>
-                </div>
-              </article>
-            ))}
+
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-2">
+                      <div className="h-5 w-5 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-[10px]">
+                        {article.author?.charAt(0) || "M"}
+                      </div>
+                      <span className="text-slate-700 font-medium">{article.author}</span>
+                    </div>
+                    <span className="font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read <ArrowRight size={12} />
+                    </span>
+                  </div>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </Section>

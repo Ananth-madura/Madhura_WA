@@ -78,6 +78,35 @@ export default function StandardRenderer({ page }) {
         </Section>
       )}
 
+      {page.sections?.length > 0 && (
+        <Section className="bg-white">
+          <div className="mx-auto max-w-3xl space-y-10">
+            {page.sections.map((sec) => (
+              <div key={sec.heading} className="space-y-3">
+                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  {sec.heading}
+                </h2>
+                {sec.paragraphs?.map((para, i) => (
+                  <p key={i} className="text-sm leading-relaxed text-slate-600 sm:text-base">
+                    {para}
+                  </p>
+                ))}
+                {sec.bullets && (
+                  <ul className="space-y-2 pt-1">
+                    {sec.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <Check size={16} className="mt-0.5 shrink-0 text-blue-600" />
+                        <span className="leading-relaxed">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
       <FaqList faq={page.faq} />
       <RelatedRail pages={related} />
       <CtaBanner cta={page.cta} />

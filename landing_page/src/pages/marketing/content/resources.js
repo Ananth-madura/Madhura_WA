@@ -255,6 +255,8 @@ export const RESOURCE_PAGES = [
   {
     path: "/blog",
     section: "Resources",
+    renderer: "blog",
+    categories: ["Guides"],
     meta: {
       title: "Blog & Insights — WhatsApp Operations Writing | Madhura",
       description:
@@ -279,6 +281,76 @@ export const RESOURCE_PAGES = [
       { value: "2/wk", label: "Publishing cadence", note: "Tuesday and Thursday" },
       { value: "0", label: "Sponsored posts", note: "editorial is not for sale" },
       { value: "1", label: "Source per claim", note: "a Meta doc, a screen or a changelog" },
+    ],
+    articles: [
+      {
+        id: "whatsapp-automation-guide",
+        title: "WhatsApp Automation: The Complete Guide",
+        summary:
+          "What WhatsApp automation is, which tasks to automate first, how triggers, templates and the 24-hour window work, and how to measure it honestly.",
+        category: "Guides",
+        tags: ["automation", "triggers", "templates"],
+        author: "Madhura Team",
+        date: "December 23, 2026",
+        readTime: "10 min read",
+        path: "/blog/whatsapp-automation-guide",
+        keyTakeaways: [
+          "Automate repeatable decisions, not conversations",
+          "Template approval and the 24-hour window shape every journey",
+          "Keep a human handoff and inspect the run history",
+        ],
+      },
+      {
+        id: "whatsapp-crm-guide",
+        title: "WhatsApp CRM: What It Is and How to Choose One",
+        summary:
+          "The difference between a WhatsApp CRM, the WhatsApp Business app and a generic CRM with an integration - plus the criteria that still matter at five branches.",
+        category: "Guides",
+        tags: ["crm", "inbox", "multi-branch"],
+        author: "Madhura Team",
+        date: "December 23, 2026",
+        readTime: "9 min read",
+        path: "/blog/whatsapp-crm-guide",
+        keyTakeaways: [
+          "Conversation, consent and pipeline belong on one record",
+          "An integration is not a CRM: test where agents actually reply",
+          "Multi-branch scoping is where cheap tools break",
+        ],
+      },
+      {
+        id: "whatsapp-business-api-guide",
+        title: "The WhatsApp Business API, Explained",
+        summary:
+          "Who needs the API, what onboarding involves, how templates and the 24-hour window change your operations, and how Meta's message charges fit your CRM bill.",
+        category: "Guides",
+        tags: ["business api", "templates", "pricing"],
+        author: "Madhura Team",
+        date: "December 23, 2026",
+        readTime: "11 min read",
+        path: "/blog/whatsapp-business-api-guide",
+        keyTakeaways: [
+          "The API is infrastructure; the platform around it is the product",
+          "Templates must be approved before any outbound send",
+          "Meta's message charges are separate from your CRM subscription",
+        ],
+      },
+      {
+        id: "bulk-whatsapp-messages-guide",
+        title: "Bulk WhatsApp Messages Without Losing the Number",
+        summary:
+          "Consent, approved templates, pacing and quality rating - why numbers get restricted and a practical checklist to run before every broadcast.",
+        category: "Guides",
+        tags: ["broadcast", "campaigns", "deliverability"],
+        author: "Madhura Team",
+        date: "December 23, 2026",
+        readTime: "8 min read",
+        path: "/blog/bulk-whatsapp-messages-guide",
+        keyTakeaways: [
+          "Consent, not volume, separates a broadcast from spam",
+          "Quality rating reacts to blocks and reports, so segment tightly",
+          "Watch per-message status during the send, not only after",
+        ],
+      },
     ],
     overview: {
       heading: "What we write about, and what we skip",

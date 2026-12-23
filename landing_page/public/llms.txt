@@ -55,6 +55,13 @@
 - [Real estate](https://wa.madhuratech.in/industries/real-estate)
 - [Agencies](https://wa.madhuratech.in/industries/agencies)
 
+## Guides
+
+- [WhatsApp automation guide](https://wa.madhuratech.in/blog/whatsapp-automation-guide): What to automate, how triggers and templates work, how to measure it
+- [WhatsApp CRM guide](https://wa.madhuratech.in/blog/whatsapp-crm-guide): What a WhatsApp CRM is and how to choose one
+- [WhatsApp Business API guide](https://wa.madhuratech.in/blog/whatsapp-business-api-guide): Setup, templates, the 24-hour window and message pricing
+- [Bulk WhatsApp messages guide](https://wa.madhuratech.in/blog/bulk-whatsapp-messages-guide): Consent, pacing and avoiding restrictions
+
 ## Company and trust
 
 - [About](https://wa.madhuratech.in/company/about)

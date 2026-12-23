@@ -26,6 +26,7 @@ import { RESOURCE_PAGES } from "./resources.js";
 import { SUPPORT_PAGES } from "./support.js";
 import { TRUST_PAGES } from "./trust.js";
 import { LEGAL_EXTRA_PAGES } from "./legalExtra.js";
+import { GUIDE_PAGES } from "./guides.js";
 import { SECTION_INDEX, LEGACY_ALIASES } from "../siteNav.js";
 
 const RAW_PAGES = [
@@ -44,6 +45,7 @@ const RAW_PAGES = [
   ...RESOURCE_PAGES,
   ...Object.values(SUPPORT_PAGES),
   ...Object.values(TRUST_PAGES),
+  ...GUIDE_PAGES,
 ];
 
 const DEFAULT_CTA = {
